@@ -20,21 +20,19 @@
       </div>
 
       <nav class="menu">
-        <button class="menu-item active">⌕ Inspector</button>
-        <button class="menu-item">▱ Camadas</button>
-        <button class="menu-item">▽ Query</button>
-        <button class="menu-item">▦ Fields</button>
-        <button class="menu-item">▤ Features</button>
-        <button class="menu-item">{ } JSON</button>
-        <button class="menu-item">ⓘ Sobre</button>
+        <button class="menu-item active" data-view="inspector">⌕ Inspector</button>
+        <button class="menu-item" data-view="layers">▱ Camadas</button>
+        <button class="menu-item" data-view="query">▽ Query</button>
+        <button class="menu-item" data-view="fields">▦ Fields</button>
+        <button class="menu-item" data-view="features">▤ Features</button>
+        <button class="menu-item" data-view="json">{ } JSON</button>
+        <button class="menu-item" data-view="about">ⓘ Sobre</button>
       </nav>
 
       <div class="tip-card">
-        <strong>Dica</strong>
-        <p>
-          Informe a URL raiz de um Feature Service ou Map Service para explorar
-          seus metadados antes de escrever código.
-        </p>
+
+          Desenvolvido por Jurandir Oliveira
+  
       </div>
     </aside>
 
@@ -65,209 +63,598 @@
           <input
             id="serviceUrl"
             type="text"
-            value="https://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer"
+            value="https://services3.arcgis.com/8p5P2iPRkT0RXnI3/arcgis/rest/services/Ecopontos_2/FeatureServer/"
           />
           <button id="loadServiceBtn">▶ Carregar Serviço</button>
         </div>
 
         <p class="hint">
-          Exemplos: FeatureServer ou MapServer. Nesta sprint os dados ainda são estáticos.
+          Exemplos: FeatureServer ou MapServer.
         </p>
       </section>
 
-      <section class="grid two-columns">
-        <article class="card">
-          <div class="card-title">
-            <span>ⓘ</span>
-            <h3>Informações Gerais</h3>
-          </div>
-
-          <div class="info-grid">
-            <div class="info-item">
-              <span>Nome</span>
-              <strong>USA</strong>
+      <div class="view active" id="view-inspector">
+        <section class="grid two-columns">
+          <article class="card">
+            <div class="card-title">
+              <span>ⓘ</span>
+              <h3>Informações Gerais</h3>
             </div>
 
-            <div class="info-item">
-              <span>Tipo</span>
-              <strong>MapServer</strong>
+            <div class="info-grid">
+              <div class="info-item">
+                <span>Nome</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Tipo</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Descrição</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Versão</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Capabilities</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Max Record Count</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Spatial Reference</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div class="info-item">
+                <span>Status</span>
+                <strong class="status">Aguardando</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>▧</span>
+              <h3>Resumo do Serviço</h3>
             </div>
 
-            <div class="info-item">
-              <span>Descrição</span>
-              <strong>Sample service for the USA</strong>
+            <div class="summary-grid">
+              <div class="summary-card">
+                <strong>-</strong>
+                <span>Camadas</span>
+              </div>
+
+              <div class="summary-card">
+                <strong>-</strong>
+                <span>Campos</span>
+              </div>
+
+              <div class="summary-card">
+                <strong>-</strong>
+                <span>Features</span>
+              </div>
+
+              <div class="summary-card">
+                <strong>-</strong>
+                <span>Sistema de Coordenadas</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid two-columns">
+          <article class="card">
+            <div class="card-title">
+              <span>▱</span>
+              <h3>Camadas do Serviço</h3>
             </div>
 
-            <div class="info-item">
-              <span>Versão</span>
-              <strong>10.91</strong>
+            <div class="layer-list">
+              <p class="empty-state">Carregue um serviço para listar as camadas.</p>
             </div>
 
-            <div class="info-item">
-              <span>Capabilities</span>
-              <strong>Map, Query, Data</strong>
+            <p class="footer-note">Total de Camadas: 0</p>
+          </article>
+
+          <article class="card">
+            <div class="card-title split">
+              <div>
+                <span>▧</span>
+                <h3>Detalhes da Camada Selecionada</h3>
+              </div>
+
+              <strong class="layer-name">Nenhuma camada selecionada</strong>
             </div>
 
-            <div class="info-item">
-              <span>Max Record Count</span>
-              <strong>2000</strong>
+            <div class="tabs">
+              <button class="tab active">Visão Geral</button>
+              <button class="tab">Fields</button>
+              <button class="tab">Features</button>
+              <button class="tab">Query</button>
             </div>
 
-            <div class="info-item">
-              <span>Spatial Reference</span>
-              <strong>102100 / 3857</strong>
+            <div class="details-grid">
+              <div>
+                <span>Nome</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div>
+                <span>ID</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div>
+                <span>Tipo</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div>
+                <span>Geometry Type</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div>
+                <span>Has Z</span>
+                <strong>Não informado</strong>
+              </div>
+
+              <div>
+                <span>Has M</span>
+                <strong>Não informado</strong>
+              </div>
             </div>
+          </article>
+        </section>
 
-            <div class="info-item">
-              <span>Status</span>
-              <strong class="status">Disponível</strong>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-title">
-            <span>▧</span>
-            <h3>Resumo do Serviço</h3>
-          </div>
-
-          <div class="summary-grid">
-            <div class="summary-card">
-              <strong>3</strong>
-              <span>Camadas</span>
-            </div>
-
-            <div class="summary-card">
-              <strong>67</strong>
-              <span>Campos</span>
-            </div>
-
-            <div class="summary-card">
-              <strong>2.815</strong>
-              <span>Features</span>
-            </div>
-
-            <div class="summary-card">
-              <strong>WGS 84 / Web Mercator</strong>
-              <span>Sistema de Coordenadas</span>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="grid two-columns">
-        <article class="card">
-          <div class="card-title">
-            <span>▱</span>
-            <h3>Camadas do Serviço</h3>
-          </div>
-
-          <div class="layer-list">
-            <button class="layer-item active">
-              <span class="layer-id">0</span>
-              <strong>States</strong>
-              <small>Feature Layer</small>
-              <span class="visible">Visível</span>
-            </button>
-
-            <button class="layer-item">
-              <span class="layer-id">1</span>
-              <strong>Cities</strong>
-              <small>Feature Layer</small>
-              <span class="visible">Visível</span>
-            </button>
-
-            <button class="layer-item">
-              <span class="layer-id">2</span>
-              <strong>USA Topo Maps</strong>
-              <small>Tile Layer</small>
-              <span class="visible">Visível</span>
-            </button>
-          </div>
-
-          <p class="footer-note">Total de Camadas: 3</p>
-        </article>
-
-        <article class="card">
+        <section class="card json-card">
           <div class="card-title split">
             <div>
-              <span>▧</span>
-              <h3>Detalhes da Camada Selecionada</h3>
+              <span>{ }</span>
+              <h3>Resposta JSON</h3>
             </div>
 
-            <strong class="layer-name">Layer 0 - States</strong>
+            <button class="secondary-button">Ver JSON Completo ↗</button>
           </div>
 
-          <div class="tabs">
-            <button class="tab active">Visão Geral</button>
-            <button class="tab">Fields</button>
-            <button class="tab">Features</button>
-            <button class="tab">Query</button>
-          </div>
-
-          <div class="details-grid">
-            <div>
-              <span>Nome</span>
-              <strong>States</strong>
-            </div>
-
-            <div>
-              <span>ID</span>
-              <strong>0</strong>
-            </div>
-
-            <div>
-              <span>Tipo</span>
-              <strong>Feature Layer</strong>
-            </div>
-
-            <div>
-              <span>Geometry Type</span>
-              <strong>esriGeometryPolygon</strong>
-            </div>
-
-            <div>
-              <span>Has Z</span>
-              <strong>Não</strong>
-            </div>
-
-            <div>
-              <span>Has M</span>
-              <strong>Não</strong>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="card json-card">
-        <div class="card-title split">
-          <div>
-            <span>{ }</span>
-            <h3>Resposta JSON</h3>
-          </div>
-
-          <button class="secondary-button">Ver JSON Completo ↗</button>
-        </div>
-
-        <pre><code>{
-  "currentVersion": 10.91,
-  "serviceDescription": "Sample service for the USA",
-  "mapName": "Layers",
-  "description": "This map service contains several thematic layers.",
-  "capabilities": "Map,Query,Data",
-  "supportsDynamicLayers": true,
-  "layers": [
-    { "id": 0, "name": "States" },
-    { "id": 1, "name": "Cities" },
-    { "id": 2, "name": "USA Topo Maps" }
-  ]
+          <pre><code>{
+  "status": "Aguardando carregamento do serviço"
 }</code></pre>
-      </section>
+        </section>
+      </div>
+
+      <div class="view" id="view-layers">
+        <section class="card">
+          <div class="card-title">
+            <span>▱</span>
+            <h3>Camadas de um Feature Service</h3>
+          </div>
+
+          <p>
+            Um <strong>Feature Service</strong> funciona como um contêiner de camadas.
+            Cada camada pode ser acessada individualmente adicionando seu ID ao final da URL.
+          </p>
+
+          <pre><code>FeatureServer
+├── /0  Primeira camada
+├── /1  Segunda camada
+└── /2  Terceira camada</code></pre>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span>ⓘ</span>
+            <h3>Layer selecionada</h3>
+          </div>
+
+          <div id="layerConceptContent">
+            <p>Carregue um serviço e selecione uma camada para ver seus detalhes.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="view" id="view-query">
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>▽</span>
+      <h3>Query</h3>
+    </div>
+
+    <p>
+      Uma Query no ArcGIS equivale a um
+      <strong>SELECT</strong> em SQL.
+    </p>
+
+    <pre>
+SELECT *
+FROM Ecopontos
+WHERE 1=1
+    </pre>
+
+    <pre>
+query?
+where=1=1&
+outFields=*&
+returnGeometry=true&
+f=pjson
+    </pre>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>▶</span>
+      <h3>Playground</h3>
+    </div>
+
+    <label>Where</label>
+    <input
+      id="queryWhere"
+      value="1=1"
+    >
+
+    <br><br>
+
+    <label>Out Fields</label>
+    <input
+      id="queryFields"
+      value="*"
+    >
+
+    <br><br>
+
+    <label>
+      <input
+        type="checkbox"
+        id="queryGeometry"
+        checked
+      >
+      Return Geometry
+    </label>
+
+    <br><br>
+
+    <button id="executarQueryBtn">
+      Executar Query
+    </button>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>📊</span>
+      <h3>Resultado</h3>
+    </div>
+
+    <div id="queryResult">
+      Execute uma query para visualizar os resultados.
+    </div>
+
+  </section>
+
+</div>
+
+<div class="view" id="view-fields">
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>▦</span>
+      <h3>Fields</h3>
+    </div>
+
+    <p>
+      Um <strong>Field</strong> representa uma coluna da tabela espacial.
+    </p>
+
+    <p>
+
+      Exemplo:
+
+    </p>
+
+    <pre>
+OBJECTID            -> INTEGER PRIMARY KEY
+nome                -> VARCHAR
+quantidade_alunos   -> INTEGER
+area_km2            -> DOUBLE
+data_inauguracao    -> DATE
+    </pre>
+
+    <p>
+
+      Em ArcGIS os tipos possuem nomes específicos,
+      mas o conceito é exatamente o mesmo encontrado
+      em bancos relacionais tradicionais.
+
+    </p>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>📋</span>
+      <h3>Fields da Layer</h3>
+    </div>
+
+    <div id="fieldsContent">
+      Carregue um serviço e abra a página novamente.
+    </div>
+
+  </section>
+
+</div>
+
+<div class="view" id="view-features">
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>▤</span>
+      <h3>Features</h3>
+    </div>
+
+    <p>
+      Uma <strong>Feature</strong> representa um registro da tabela espacial.
+    </p>
+
+    <pre>
+Feature
+├── attributes
+└── geometry
+    </pre>
+
+    <p>
+
+      Enquanto os <strong>Fields</strong> representam as colunas,
+      as <strong>Features</strong> representam as linhas da tabela.
+
+    </p>
+
+    <pre>
+Feature
+=
+Attributes
++
+Geometry
+    </pre>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>📍</span>
+      <h3>Features da Layer</h3>
+    </div>
+
+    <div id="featuresContent">
+
+      Carregue um serviço para visualizar
+      as features da camada.
+
+    </div>
+
+  </section>
+
+</div>
+
+<div class="view" id="view-json">
+
+  <section class="card">
+
+    <div class="card-title">
+      <span>{ }</span>
+      <h3>JSON do Serviço</h3>
+    </div>
+
+    <p>
+      Todas as informações exibidas nas demais páginas do laboratório
+      são derivadas deste JSON retornado pela REST API do ArcGIS.
+    </p>
+
+    <p>
+
+      Em outras palavras:
+
+    </p>
+
+    <pre>
+Inspector  -> currentVersion, capabilities...
+Layers     -> layers[]
+Fields     -> fields[]
+Features   -> features[]
+Query      -> /query
+    </pre>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-title split">
+
+      <div>
+        <span>📄</span>
+        <h3>Resposta JSON</h3>
+      </div>
+
+      <button id="copiarJsonBtn" class="secondary-button">
+        Copiar JSON
+      </button>
+
+    </div>
+
+    <div class="json-info">
+
+      <span id="jsonServiceType">
+        Serviço não carregado
+      </span>
+
+      <span id="jsonSize">
+        0 caracteres
+      </span>
+
+    </div>
+
+    <pre class="json-viewer">
+      <code id="jsonViewer">
+Carregue um serviço para visualizar o JSON.
+      </code>
+    </pre>
+
+  </section>
+
+</div>
+
+      <div class="view" id="view-about">
+  <section class="card">
+    <div class="card-title">
+      <span>ⓘ</span>
+      <h3>Sobre o Lab 01</h3>
+    </div>
+
+    <p>
+      Este laboratório tem como objetivo compreender a anatomia de um
+      <strong>Feature Service</strong>, explorando seus metadados, camadas,
+      campos, features e consultas REST.
+    </p>
+
+    <p>
+      Uma <strong>Feature Service</strong> é basicamente uma API REST do mundo GIS.
+      Ela expõe uma ou mais <strong>Feature Classes</strong> armazenadas em uma
+      base espacial, permitindo consultas, edição e acesso aos metadados das camadas.
+    </p>
+
+    <p>
+      Já uma <strong>Feature Class</strong> equivale a uma tabela em um banco de
+      dados relacional, armazenando <strong>Fields</strong>, <strong>Features</strong>
+      e uma coluna espacial chamada <strong>Geometry</strong>.
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>📚</span>
+      <h3>Glossário do Lab 01</h3>
+    </div>
+
+    <div class="glossary-grid">
+      <div class="glossary-item">
+        <h4>Feature Service</h4>
+        <p>API REST que disponibiliza dados geográficos.</p>
+        <code>Feature Service ≈ API REST</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Feature Class</h4>
+        <p>Tabela espacial que armazena atributos e geometria.</p>
+        <code>Feature Class ≈ Tabela</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Field</h4>
+        <p>Campo de uma Feature Class.</p>
+        <code>Field ≈ Coluna</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Feature</h4>
+        <p>Registro composto por atributos e geometria.</p>
+        <code>Feature ≈ Linha + Geometry</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Layer</h4>
+        <p>Forma como uma Feature Class é publicada em um serviço.</p>
+        <code>Layer ≈ Feature Class publicada</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Query</h4>
+        <p>Consulta realizada sobre uma Layer.</p>
+        <code>Query ≈ SELECT SQL</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Geodatabase</h4>
+        <p>Banco de dados espacial que armazena dados GIS.</p>
+        <code>Geodatabase ≈ Banco de Dados</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Geometry</h4>
+        <p>Representação espacial da Feature: ponto, linha ou polígono.</p>
+        <code>Geometry ≈ Localização no mapa</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>OBJECTID</h4>
+        <p>Identificador único de cada Feature.</p>
+        <code>OBJECTID ≈ Primary Key</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Display Field</h4>
+        <p>Campo usado para exibir uma Feature de forma amigável.</p>
+        <code>Display Field ≈ Nome amigável</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Renderer</h4>
+        <p>Regra visual que define como as feições aparecem no mapa.</p>
+        <code>Renderer ≈ Estilo visual</code>
+      </div>
+
+      <div class="glossary-item">
+        <h4>Domain</h4>
+        <p>Lista de valores permitidos para um campo.</p>
+        <code>Domain ≈ ENUM</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>🧠</span>
+      <h3>Modelo mental</h3>
+    </div>
+
+    <pre><code>Geodatabase
+    ↓
+Feature Class
+    ↓
+Fields + Features + Geometry
+    ↓
+Feature Service
+    ↓
+Layer
+    ↓
+Query</code></pre>
+  </section>
+</div>
+
     </main>
   </div>
 
-<script src="./js/service.js"></script>
-<script src="./js/ui.js"></script>
-<script src="./js/app.js"></script>
+  <script src="./js/service.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>

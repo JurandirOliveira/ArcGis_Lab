@@ -84,6 +84,7 @@ body {
   padding: 18px;
   color: #dbeafe;
   line-height: 1.6;
+  font-size: 12px;
 }
 
 .tip-card p {
@@ -358,7 +359,7 @@ button {
 }
 
 pre {
-  margin: 0;
+  margin: 5;
   background: #071827;
   color: #a7f3d0;
   border-radius: 10px;
@@ -391,4 +392,134 @@ pre {
   .page-header {
     flex-direction: column;
   }
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+#view-layers {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#view-layers.active {
+  display: flex;
+}
+.layer-real-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+
+.layer-real-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #f8fafc;
+}
+
+.layer-real-item strong,
+.layer-real-item span,
+.layer-real-item small {
+  display: block;
+}
+
+.layer-real-item span {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.layer-real-item small {
+  margin-top: 4px;
+  color: #64748b;
+}
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.glossary-item {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.glossary-item h4 {
+  margin: 0 0 8px;
+  color: #0f766e;
+}
+
+.glossary-item p {
+  margin: 0 0 10px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.glossary-item code {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #075985;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.fields-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+
+.fields-table th,
+.fields-table td{
+  padding:12px;
+  border-bottom:1px solid #e5e7eb;
+  text-align:left;
+}
+
+.fields-table th{
+  background:#f8fafc;
+}
+
+.fields-table tr:hover{
+  background:#f8fafc;
+}
+
+.json-viewer{
+  max-height:600px;
+  overflow:auto;
+  background:#0f172a;
+  color:#e2e8f0;
+  padding:20px;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+.json-viewer code{
+  font-family: Consolas, monospace;
+  font-size:13px;
+  white-space:pre;
+}
+
+.json-info{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+  color:#64748b;
+  font-size:14px;
 }
